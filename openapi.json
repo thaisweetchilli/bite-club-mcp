@@ -153,7 +153,19 @@
                 "the_gut_friendly_gent",
                 "the_stealth_order",
                 "the_commuter_mvp",
-                "the_lab_verified_purist"
+                "the_lab_verified_purist",
+                "the_plant_pioneer",
+                "the_sweet_tooth_swapper",
+                "the_spice_umami_scout",
+                "the_endurance_engine",
+                "the_halal_clean_label_navigator",
+                "the_value_maverick",
+                "the_late_night_grazer",
+                "the_hotel_lounge_nomad",
+                "the_coeliac_sentinel",
+                "the_morning_ritualist",
+                "the_pub_fakeaway_strategist",
+                "the_micro_portion_minimalist"
               ]
             }
           },
@@ -477,7 +489,19 @@
                 "the_gut_friendly_gent",
                 "the_stealth_order",
                 "the_commuter_mvp",
-                "the_lab_verified_purist"
+                "the_lab_verified_purist",
+                "the_plant_pioneer",
+                "the_sweet_tooth_swapper",
+                "the_spice_umami_scout",
+                "the_endurance_engine",
+                "the_halal_clean_label_navigator",
+                "the_value_maverick",
+                "the_late_night_grazer",
+                "the_hotel_lounge_nomad",
+                "the_coeliac_sentinel",
+                "the_morning_ritualist",
+                "the_pub_fakeaway_strategist",
+                "the_micro_portion_minimalist"
               ]
             }
           },
@@ -801,7 +825,19 @@
                 "the_gut_friendly_gent",
                 "the_stealth_order",
                 "the_commuter_mvp",
-                "the_lab_verified_purist"
+                "the_lab_verified_purist",
+                "the_plant_pioneer",
+                "the_sweet_tooth_swapper",
+                "the_spice_umami_scout",
+                "the_endurance_engine",
+                "the_halal_clean_label_navigator",
+                "the_value_maverick",
+                "the_late_night_grazer",
+                "the_hotel_lounge_nomad",
+                "the_coeliac_sentinel",
+                "the_morning_ritualist",
+                "the_pub_fakeaway_strategist",
+                "the_micro_portion_minimalist"
               ]
             }
           },
@@ -1125,7 +1161,19 @@
                 "the_gut_friendly_gent",
                 "the_stealth_order",
                 "the_commuter_mvp",
-                "the_lab_verified_purist"
+                "the_lab_verified_purist",
+                "the_plant_pioneer",
+                "the_sweet_tooth_swapper",
+                "the_spice_umami_scout",
+                "the_endurance_engine",
+                "the_halal_clean_label_navigator",
+                "the_value_maverick",
+                "the_late_night_grazer",
+                "the_hotel_lounge_nomad",
+                "the_coeliac_sentinel",
+                "the_morning_ritualist",
+                "the_pub_fakeaway_strategist",
+                "the_micro_portion_minimalist"
               ]
             }
           },
@@ -1371,6 +1419,112 @@
           },
           "400": {
             "description": "Invalid selection"
+          }
+        }
+      }
+    },
+    "/api/v1/quiz-score": {
+      "post": {
+        "operationId": "match_bite_club_archetype",
+        "summary": "Score eight cards and return a personalized regional Member Card",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "market": {
+                    "enum": [
+                      "US",
+                      "UK",
+                      "EU"
+                    ]
+                  },
+                  "require_profiles": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "vegan",
+                        "vegetarian",
+                        "pescatarian",
+                        "halal_certified",
+                        "kosher_certified",
+                        "coeliac_safe",
+                        "keto",
+                        "low_fodmap"
+                      ]
+                    },
+                    "uniqueItems": true
+                  },
+                  "exclude_ingredients": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "beef",
+                        "pork",
+                        "bovine_porcine_gelatin",
+                        "poultry",
+                        "fish",
+                        "shellfish",
+                        "dairy",
+                        "lactose",
+                        "whey_casein",
+                        "egg",
+                        "gluten",
+                        "soy",
+                        "peanuts",
+                        "tree_nuts",
+                        "sesame",
+                        "sugar_alcohols"
+                      ]
+                    },
+                    "uniqueItems": true
+                  },
+                  "strict_allergen_mode": {
+                    "type": "boolean"
+                  },
+                  "answers": {
+                    "type": "array",
+                    "minItems": 8,
+                    "maxItems": 8,
+                    "description": "Answer each card in order. 1. Portion check (big, mini, crunch, portable). 2. What are you fuelling? (strength, endurance, steady, plant, gentle). 3. Read the small print (polyols, gluten, origin, testing, plants). 4. First flavour off the shelf (cocoa, citrus, espresso, umami, tropical). 5. Choose the texture (spoon, crisp, iced, chewy). 6. The last taste (sweet, roast, savoury, fresh). 7. Where are you eating? (commute, hotel, pub, counter, night, market). 8. The deciding detail (price, script, compact, breakfast, fuel, ingredients)",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "choice",
+                        "reaction"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "choice": {
+                          "type": "string"
+                        },
+                        "reaction": {
+                          "enum": [
+                            "pass",
+                            "into_it",
+                            "obsessed"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "answers"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Primary and secondary archetypes, flavor and macro vectors, traits, reasons, regional matches and share URL"
+          },
+          "400": {
+            "description": "Invalid answers or filters"
           }
         }
       }
