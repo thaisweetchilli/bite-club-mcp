@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.firstruleofbiteclub/bite-club",
+  "description": "Compare nutrition labels, menus and pack prices across US, UK and EU markets.",
+  "version": "2.0.0",
+  "websiteUrl": "https://firstruleofbiteclub.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://firstruleofbiteclub.com/api/v1/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/thaisweetchilli/bite-club-mcp",
+    "source": "github"
+  }
+}

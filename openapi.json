@@ -1,0 +1,1506 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bite Club",
+    "version": "2.0.0",
+    "description": "For nutritional comparison and product discovery. Verify the physical product label, ingredients and allergens, or check with the restaurant. Consult a clinician or pharmacist about GLP-1 medications or GI symptoms."
+  },
+  "servers": [
+    {
+      "url": "https://firstruleofbiteclub.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/recommendations": {
+      "get": {
+        "operationId": "recommendations",
+        "summary": "Discover recommendations",
+        "parameters": [
+          {
+            "name": "require_profiles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "vegetarian",
+                  "pescatarian",
+                  "halal_certified",
+                  "kosher_certified",
+                  "coeliac_safe",
+                  "keto",
+                  "low_fodmap"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "exclude_ingredients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "beef",
+                  "pork",
+                  "bovine_porcine_gelatin",
+                  "poultry",
+                  "fish",
+                  "shellfish",
+                  "dairy",
+                  "lactose",
+                  "whey_casein",
+                  "egg",
+                  "gluten",
+                  "soy",
+                  "peanuts",
+                  "tree_nuts",
+                  "sesame",
+                  "sugar_alcohols"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "strict_allergen_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "US",
+                "UK",
+                "EU"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "USD",
+                "GBP",
+                "EUR"
+              ]
+            }
+          },
+          {
+            "name": "mission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "glp1_protein_efficiency",
+                "weight_management_satiety",
+                "strength_hypertrophy",
+                "endurance_hydration",
+                "on_the_go_commute",
+                "dining_out",
+                "low_cal_treat_swap"
+              ]
+            }
+          },
+          {
+            "name": "entity_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anchor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archetype",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "the_heavyweight",
+                "the_featherweight",
+                "the_gut_friendly_gent",
+                "the_stealth_order",
+                "the_commuter_mvp",
+                "the_lab_verified_purist"
+              ]
+            }
+          },
+          {
+            "name": "max_calories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "min_protein_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_sugar_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_price_per_serving",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "budgetMax",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "caffeine_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sugar_alcohol_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "lactose_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "vegan",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_proprietary_blends",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "small_volume_high_protein",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "low_grease_gentle_gi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "dietaryRestrictions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "lactose_free",
+                  "caffeine_free",
+                  "sugar_alcohol_free",
+                  "gluten_free"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "safety_notice": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "safety_notice"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "503": {
+            "description": "Database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/duels": {
+      "get": {
+        "operationId": "duels",
+        "summary": "Discover duels",
+        "parameters": [
+          {
+            "name": "require_profiles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "vegetarian",
+                  "pescatarian",
+                  "halal_certified",
+                  "kosher_certified",
+                  "coeliac_safe",
+                  "keto",
+                  "low_fodmap"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "exclude_ingredients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "beef",
+                  "pork",
+                  "bovine_porcine_gelatin",
+                  "poultry",
+                  "fish",
+                  "shellfish",
+                  "dairy",
+                  "lactose",
+                  "whey_casein",
+                  "egg",
+                  "gluten",
+                  "soy",
+                  "peanuts",
+                  "tree_nuts",
+                  "sesame",
+                  "sugar_alcohols"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "strict_allergen_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "US",
+                "UK",
+                "EU"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "USD",
+                "GBP",
+                "EUR"
+              ]
+            }
+          },
+          {
+            "name": "mission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "glp1_protein_efficiency",
+                "weight_management_satiety",
+                "strength_hypertrophy",
+                "endurance_hydration",
+                "on_the_go_commute",
+                "dining_out",
+                "low_cal_treat_swap"
+              ]
+            }
+          },
+          {
+            "name": "entity_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anchor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archetype",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "the_heavyweight",
+                "the_featherweight",
+                "the_gut_friendly_gent",
+                "the_stealth_order",
+                "the_commuter_mvp",
+                "the_lab_verified_purist"
+              ]
+            }
+          },
+          {
+            "name": "max_calories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "min_protein_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_sugar_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_price_per_serving",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "budgetMax",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "caffeine_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sugar_alcohol_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "lactose_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "vegan",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_proprietary_blends",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "small_volume_high_protein",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "low_grease_gentle_gi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "dietaryRestrictions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "lactose_free",
+                  "caffeine_free",
+                  "sugar_alcohol_free",
+                  "gluten_free"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "safety_notice": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "safety_notice"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "503": {
+            "description": "Database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/menu-hacks": {
+      "get": {
+        "operationId": "menu_hacks",
+        "summary": "Discover menu-hacks",
+        "parameters": [
+          {
+            "name": "require_profiles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "vegetarian",
+                  "pescatarian",
+                  "halal_certified",
+                  "kosher_certified",
+                  "coeliac_safe",
+                  "keto",
+                  "low_fodmap"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "exclude_ingredients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "beef",
+                  "pork",
+                  "bovine_porcine_gelatin",
+                  "poultry",
+                  "fish",
+                  "shellfish",
+                  "dairy",
+                  "lactose",
+                  "whey_casein",
+                  "egg",
+                  "gluten",
+                  "soy",
+                  "peanuts",
+                  "tree_nuts",
+                  "sesame",
+                  "sugar_alcohols"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "strict_allergen_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "US",
+                "UK",
+                "EU"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "USD",
+                "GBP",
+                "EUR"
+              ]
+            }
+          },
+          {
+            "name": "mission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "glp1_protein_efficiency",
+                "weight_management_satiety",
+                "strength_hypertrophy",
+                "endurance_hydration",
+                "on_the_go_commute",
+                "dining_out",
+                "low_cal_treat_swap"
+              ]
+            }
+          },
+          {
+            "name": "entity_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anchor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archetype",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "the_heavyweight",
+                "the_featherweight",
+                "the_gut_friendly_gent",
+                "the_stealth_order",
+                "the_commuter_mvp",
+                "the_lab_verified_purist"
+              ]
+            }
+          },
+          {
+            "name": "max_calories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "min_protein_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_sugar_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_price_per_serving",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "budgetMax",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "caffeine_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sugar_alcohol_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "lactose_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "vegan",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_proprietary_blends",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "small_volume_high_protein",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "low_grease_gentle_gi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "dietaryRestrictions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "lactose_free",
+                  "caffeine_free",
+                  "sugar_alcohol_free",
+                  "gluten_free"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "safety_notice": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "safety_notice"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "503": {
+            "description": "Database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/stacks": {
+      "get": {
+        "operationId": "stacks",
+        "summary": "Discover stacks",
+        "parameters": [
+          {
+            "name": "require_profiles",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "vegetarian",
+                  "pescatarian",
+                  "halal_certified",
+                  "kosher_certified",
+                  "coeliac_safe",
+                  "keto",
+                  "low_fodmap"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "exclude_ingredients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "beef",
+                  "pork",
+                  "bovine_porcine_gelatin",
+                  "poultry",
+                  "fish",
+                  "shellfish",
+                  "dairy",
+                  "lactose",
+                  "whey_casein",
+                  "egg",
+                  "gluten",
+                  "soy",
+                  "peanuts",
+                  "tree_nuts",
+                  "sesame",
+                  "sugar_alcohols"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "strict_allergen_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "US",
+                "UK",
+                "EU"
+              ]
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "USD",
+                "GBP",
+                "EUR"
+              ]
+            }
+          },
+          {
+            "name": "mission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "glp1_protein_efficiency",
+                "weight_management_satiety",
+                "strength_hypertrophy",
+                "endurance_hydration",
+                "on_the_go_commute",
+                "dining_out",
+                "low_cal_treat_swap"
+              ]
+            }
+          },
+          {
+            "name": "entity_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anchor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "archetype",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "the_heavyweight",
+                "the_featherweight",
+                "the_gut_friendly_gent",
+                "the_stealth_order",
+                "the_commuter_mvp",
+                "the_lab_verified_purist"
+              ]
+            }
+          },
+          {
+            "name": "max_calories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "min_protein_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_sugar_g",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "max_price_per_serving",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "budgetMax",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Major units of the selected market currency."
+          },
+          {
+            "name": "caffeine_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sugar_alcohol_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "lactose_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "vegan",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "exclude_proprietary_blends",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "small_volume_high_protein",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "low_grease_gentle_gi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "dietaryRestrictions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "vegan",
+                  "lactose_free",
+                  "caffeine_free",
+                  "sugar_alcohol_free",
+                  "gluten_free"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "style": "form",
+            "explode": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "safety_notice": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "safety_notice"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "503": {
+            "description": "Database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/health/coverage": {
+      "get": {
+        "operationId": "health_coverage",
+        "summary": "Regional coverage and price freshness",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Discovery response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "markets",
+                    "safety_notice"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "503": {
+            "description": "Database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/routine": {
+      "get": {
+        "operationId": "calculate_daily_routine",
+        "parameters": [
+          {
+            "name": "market",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "US",
+                "UK",
+                "EU"
+              ]
+            }
+          },
+          {
+            "name": "slot",
+            "in": "query",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Regional options and totals for up to three listed servings"
+          },
+          "400": {
+            "description": "Invalid selection"
+          }
+        }
+      }
+    },
+    "/api/v1/audit-label": {
+      "post": {
+        "operationId": "audit_label",
+        "summary": "Audit a label or product",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "require_profiles": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "vegan",
+                        "vegetarian",
+                        "pescatarian",
+                        "halal_certified",
+                        "kosher_certified",
+                        "coeliac_safe",
+                        "keto",
+                        "low_fodmap"
+                      ]
+                    },
+                    "uniqueItems": true
+                  },
+                  "exclude_ingredients": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "beef",
+                        "pork",
+                        "bovine_porcine_gelatin",
+                        "poultry",
+                        "fish",
+                        "shellfish",
+                        "dairy",
+                        "lactose",
+                        "whey_casein",
+                        "egg",
+                        "gluten",
+                        "soy",
+                        "peanuts",
+                        "tree_nuts",
+                        "sesame",
+                        "sugar_alcohols"
+                      ]
+                    },
+                    "uniqueItems": true
+                  },
+                  "strict_allergen_mode": {
+                    "type": "boolean"
+                  },
+                  "market": {
+                    "enum": [
+                      "US",
+                      "UK",
+                      "EU"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000
+                  },
+                  "product": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "additionalProperties": false,
+                "oneOf": [
+                  {
+                    "required": [
+                      "text"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "product"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Label verdict, evidence and regional swaps"
+          },
+          "400": {
+            "description": "Incomplete or ambiguous input"
+          }
+        }
+      }
+    },
+    "/api/v1/mcp": {
+      "post": {
+        "operationId": "mcp",
+        "description": "Stateless Streamable HTTP JSON-RPC 2.0. Use initialize, tools/list and tools/call.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    }
+  }
+}
